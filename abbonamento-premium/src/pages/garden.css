@@ -1,0 +1,210 @@
+.garden {
+  min-height: 100svh;
+  background: linear-gradient(180deg, #fff8f0 0%, #eaf3e6 60%, #dcefe0 100%);
+  padding: 48px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.garden__header {
+  text-align: center;
+  max-width: 520px;
+}
+
+.garden__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--leaf-green);
+}
+
+.garden__title {
+  font-size: clamp(1.7rem, 4.5vw, 2.3rem);
+  color: #33502f;
+  margin-top: 6px;
+}
+
+.garden__counter {
+  margin-top: 10px;
+  color: #4a5f45;
+  font-size: 0.95rem;
+}
+
+.garden-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 340px;
+}
+
+.garden-timeline__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.garden-timeline__vine {
+  width: 3px;
+  height: 40px;
+  background: linear-gradient(var(--leaf-green), rgba(139, 185, 138, 0.3));
+  border-radius: 3px;
+}
+
+.garden-timeline__node {
+  position: relative;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(139, 185, 138, 0.35);
+  border-radius: 50%;
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--dur-fast) var(--ease-water);
+}
+
+.garden-timeline__node:not(:disabled):hover {
+  transform: scale(1.06);
+}
+
+.garden-timeline__node.is-dormant {
+  cursor: default;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.garden-timeline__reply-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sunset-coral);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8);
+}
+
+.garden-timeline__label {
+  text-align: center;
+}
+
+.garden-timeline__date {
+  display: block;
+  font-family: var(--font-heading);
+  color: #33502f;
+  font-size: 1rem;
+}
+
+.garden-timeline__status {
+  display: block;
+  font-size: 0.82rem;
+  color: #6a7d64;
+  margin-top: 2px;
+}
+
+.garden__back {
+  color: #4a5f45;
+  text-decoration: underline;
+  font-size: 0.9rem;
+}
+
+/* Focus Mode */
+.letter-focus__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(20, 30, 20, 0.35);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.letter-focus__card {
+  position: relative;
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+  padding: 40px 32px 32px;
+  max-width: 460px;
+  width: 100%;
+  max-height: 88svh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.letter-focus__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: #8a8a8a;
+}
+
+.letter-focus__flower {
+  margin-bottom: 4px;
+}
+
+.letter-focus__date {
+  color: #8a8a5f;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.letter-focus__title {
+  font-size: 1.4rem;
+  color: #33502f;
+}
+
+.letter-focus__letter {
+  white-space: pre-line;
+  text-align: left;
+  line-height: 1.7;
+  color: var(--ink);
+  min-height: 4em;
+}
+
+.letter-focus__reply {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(139, 185, 138, 0.4);
+}
+
+.letter-focus__reply-label {
+  font-family: var(--font-heading);
+  color: #33502f;
+  font-size: 1rem;
+}
+
+.letter-focus__textarea {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(139, 185, 138, 0.4);
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  resize: vertical;
+  background: rgba(255, 255, 255, 0.7);
+}

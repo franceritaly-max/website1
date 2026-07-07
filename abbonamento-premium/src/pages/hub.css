@@ -1,0 +1,115 @@
+.hub {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffd3ae 0%, #ff9e8f 45%, #f97b6b 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  gap: 40px;
+}
+
+.hub__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.5;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+  animation: hub-drift 14s var(--ease-soft) infinite;
+}
+
+@keyframes hub-drift {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-24px) translateX(12px);
+  }
+}
+
+.hub__intro {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 480px;
+}
+
+.hub__eyebrow {
+  color: rgba(60, 30, 20, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.hub__title {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  color: #3a2020;
+  margin-top: 8px;
+}
+
+.hub__subtitle {
+  margin-top: 12px;
+  color: rgba(58, 32, 32, 0.75);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.hub__paths {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 640px;
+}
+
+@media (max-width: 560px) {
+  .hub__paths {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hub__path {
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  text-decoration: none;
+  color: #3a2020;
+  transition: transform var(--dur-fast) var(--ease-water);
+}
+
+.hub__path:hover {
+  transform: translateY(-6px);
+}
+
+.hub__path-icon {
+  font-size: 2.4rem;
+}
+
+.hub__path-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+}
+
+.hub__path-desc {
+  font-size: 0.88rem;
+  color: rgba(58, 32, 32, 0.7);
+}
+
+.hub__lock {
+  position: relative;
+  z-index: 1;
+  background: none;
+  border: none;
+  color: rgba(58, 32, 32, 0.65);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
