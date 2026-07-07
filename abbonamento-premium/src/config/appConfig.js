@@ -2,14 +2,10 @@
 // CONFIG DI FRANCESCO — modifica solo qui, nient'altro da toccare.
 // ─────────────────────────────────────────────────────────────
 
-// Il PIN del Checkpoint del Telescopio. Segnaposto: cambialo con
-// qualcosa di vostro (una data, un numero speciale...).
-export const TELESCOPE_PIN = "0721";
-
 // Il giorno in cui è iniziata la vostra storia (formato YYYY-MM-DD).
-// Serve al Giardino del Tempo per sapere quanti "21" avete già
-// festeggiato. Segnaposto: sostituisci con la data vera.
-export const RELATIONSHIP_START_DATE = "2024-01-21";
+// Serve al Bouquet del Tempo per sapere quanti "21" avete già
+// festeggiato e quanti fiori mostrare.
+export const RELATIONSHIP_START_DATE = "2026-05-21";
 
 // I nomi usati nei testi dell'app.
 export const NAMES = {
@@ -17,7 +13,12 @@ export const NAMES = {
   him: "Francesco",
 };
 
-// Quanto a lungo resta sbloccato il Checkpoint prima di richiedere
-// di nuovo il PIN (in minuti). Impostato sulla sessione del browser:
-// richiude da solo quando si chiude la scheda.
+// Al Checkpoint del Telescopio, invece di un PIN numerico, si toccano
+// alcune stelle in un ordine preciso (vedi src/data/stars.js per le
+// posizioni). Qui l'ordine giusto, per id — cambialo quando vuoi,
+// bastano gli id delle stelle che preferisci usare come "costellazione".
+export const CONSTELLATION_SEQUENCE = ["s2", "s4", "s1", "s3"];
+
+// Chiave di sessione: il Checkpoint richiede di nuovo la costellazione
+// quando si chiude la scheda del browser.
 export const SESSION_STORAGE_KEY = "abbonamento-premium:unlocked";

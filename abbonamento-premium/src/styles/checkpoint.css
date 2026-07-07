@@ -11,31 +11,32 @@
 
 .checkpoint__content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
   text-align: center;
-  max-width: 420px;
+  max-width: 380px;
+  pointer-events: none;
 }
 
 .checkpoint__eyebrow {
   color: var(--star-gold);
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
 }
 
 .checkpoint__title {
   color: var(--ink-on-night);
-  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
 }
 
 .checkpoint__hint {
-  color: rgba(253, 246, 234, 0.75);
-  font-size: 0.95rem;
+  color: rgba(253, 246, 234, 0.7);
+  font-size: 0.92rem;
 }
 
 .checkpoint__lens {
@@ -47,21 +48,42 @@
   background: radial-gradient(circle, rgba(255, 233, 168, 0.55), rgba(255, 233, 168, 0) 70%);
 }
 
-.checkpoint__greeting-card {
-  padding: 40px 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-}
-
 .checkpoint__greeting-emoji {
-  font-size: 2.6rem;
+  font-size: 2.8rem;
 }
 
 .checkpoint__greeting-text {
   color: var(--ink-on-night);
   font-family: var(--font-heading);
-  font-size: 1.15rem;
-  line-height: 1.5;
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+
+.checkpoint__enter {
+  pointer-events: auto;
+  margin-top: 8px;
+  background: none;
+  border: none;
+  color: var(--star-gold);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  animation: checkpoint-bounce 2.4s var(--ease-soft) infinite;
+}
+
+@keyframes checkpoint-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkpoint__enter {
+    animation: none;
+  }
 }

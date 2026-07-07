@@ -18,17 +18,17 @@ export default function MaxibonButton() {
   }
 
   return (
-    <div className="connections-card">
-      <span className="connections-card__icon">🍫</span>
-      <h3 className="connections-card__title">Emergenza dolcezza</h3>
-      <p className="connections-card__desc">Quando serve solo un Maxibon Red per stare meglio.</p>
+    <div className="connection-block">
+      <span className="connection-block__icon">🍫</span>
+      <h3 className="connection-block__title">Emergenza dolcezza</h3>
+      <p className="connection-block__desc">Quando serve solo un Maxibon Red per stare meglio.</p>
       <SquishyButton variant="sunset" onClick={requestMaxibon}>
         Richiedi Maxibon Red d'emergenza
       </SquishyButton>
       <AnimatePresence>
         {sent && (
           <motion.p
-            className="connections-card__feedback"
+            className="connection-block__feedback"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}

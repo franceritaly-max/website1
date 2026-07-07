@@ -16,10 +16,10 @@ export default function ExcuseGenerator() {
   }
 
   return (
-    <div className="connections-card">
-      <span className="connections-card__icon">🏃‍♀️</span>
-      <h3 className="connections-card__title">Scuse per non allenarsi</h3>
-      <p className="connections-card__desc">Gira la carta e scopri la scusa ufficiale di oggi.</p>
+    <div className="connection-block">
+      <span className="connection-block__icon">🏃‍♀️</span>
+      <h3 className="connection-block__title">Scuse per non allenarsi</h3>
+      <p className="connection-block__desc">Gira la carta e scopri la scusa ufficiale di oggi.</p>
 
       <div className="flip-card" onClick={draw} role="button" tabIndex={0}>
         <motion.div

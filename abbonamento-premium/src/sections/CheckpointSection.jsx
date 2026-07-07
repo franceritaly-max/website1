@@ -1,24 +1,16 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Starfield from "../components/Starfield";
-import PinPad from "../components/telescope/PinPad";
-import GlassCard from "../components/GlassCard";
-import SquishyButton from "../components/SquishyButton";
+import ConstellationLock from "../components/telescope/ConstellationLock";
 import { randomGreeting } from "../data/greetings";
-import { useSessionStorage } from "../hooks/useSessionStorage";
-import { SESSION_STORAGE_KEY } from "../config/appConfig";
-import "./checkpoint.css";
+import "../styles/checkpoint.css";
 
-export default function CheckpointPage() {
-  const [, setUnlocked] = useSessionStorage(SESSION_STORAGE_KEY, false);
+export default function CheckpointSection({ onUnlock }) {
   const [stage, setStage] = useState("locked"); // locked -> focusing -> greeting
   const [greeting] = useState(randomGreeting);
-  const navigate = useNavigate();
   const reduced = useReducedMotion();
 
-  function handleSuccess() {
-    setUnlocked(true);
+  function handleUnlock() {
     setStage("focusing");
     setTimeout(() => setStage("greeting"), reduced ? 50 : 900);
   }
@@ -37,13 +29,16 @@ export default function CheckpointPage() {
             exit={{ opacity: 0, scale: 1.5, filter: "blur(18px)" }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="checkpoint__eyebrow">Checkpoint del Telescopio</p>
+            <p className="checkpoint__eyebrow">Tocca le stelle giuste</p>
             <h1 className="checkpoint__title">L'Abbonamento Premium</h1>
-            <p className="checkpoint__hint">Digita il codice per aprire il diario</p>
-            <PinPad onSuccess={handleSuccess} />
+            <p className="checkpoint__hint">Il cielo conosce la strada per aprire il diario</p>
           </motion.div>
         )}
+      </AnimatePresence>
 
+      {stage === "locked" && <ConstellationLock onUnlock={handleUnlock} />}
+
+      <AnimatePresence>
         {stage === "focusing" && (
           <motion.div
             key="focusing"
@@ -53,7 +48,9 @@ export default function CheckpointPage() {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           />
         )}
+      </AnimatePresence>
 
+      <AnimatePresence>
         {stage === "greeting" && (
           <motion.div
             key="greeting"
@@ -62,13 +59,11 @@ export default function CheckpointPage() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <GlassCard className="checkpoint__greeting-card" float>
-              <span className="checkpoint__greeting-emoji">{greeting.emoji}</span>
-              <p className="checkpoint__greeting-text">{greeting.text}</p>
-              <SquishyButton onClick={() => navigate("/hub")}>
-                Entra nella panchina →
-              </SquishyButton>
-            </GlassCard>
+            <span className="checkpoint__greeting-emoji">{greeting.emoji}</span>
+            <p className="checkpoint__greeting-text">{greeting.text}</p>
+            <button type="button" className="checkpoint__enter" onClick={onUnlock}>
+              scorri per continuare ↓
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

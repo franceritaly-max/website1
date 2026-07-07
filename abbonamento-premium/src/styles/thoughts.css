@@ -1,0 +1,107 @@
+.thoughts {
+  background: linear-gradient(180deg, #241a5c 0%, #3a2a7a 55%, #4a3a8f 100%);
+}
+
+.thoughts__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--star-gold);
+}
+
+.thoughts__title {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  color: var(--ink-on-night);
+  margin-top: 6px;
+  text-align: center;
+}
+
+.thoughts__subtitle {
+  margin-top: 10px;
+  color: rgba(253, 246, 234, 0.75);
+  font-size: 0.95rem;
+  text-align: center;
+  max-width: 360px;
+}
+
+.thoughts-capsule {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.thoughts-capsule__form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.thoughts-capsule__form textarea {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  resize: vertical;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ink-on-night);
+}
+
+.thoughts-capsule__form textarea::placeholder {
+  color: rgba(253, 246, 234, 0.5);
+}
+
+.thoughts-capsule__exhausted {
+  text-align: center;
+  color: rgba(253, 246, 234, 0.8);
+  font-size: 0.95rem;
+  max-width: 340px;
+}
+
+.thoughts-capsule__seal {
+  position: absolute;
+  top: -8px;
+  font-size: 1.8rem;
+  pointer-events: none;
+}
+
+.thoughts-capsule__history {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.thought-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.thought-pair__hers,
+.thought-pair__his {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(253, 246, 234, 0.9);
+}
+
+.thought-pair__label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--star-gold);
+  margin-bottom: 2px;
+}

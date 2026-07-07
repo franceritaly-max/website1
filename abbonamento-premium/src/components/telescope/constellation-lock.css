@@ -1,0 +1,26 @@
+.constellation {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.constellation__star {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: -17px;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 224, 0.95), rgba(255, 246, 224, 0.15) 60%, transparent 72%);
+  box-shadow: 0 0 10px rgba(255, 246, 224, 0.5);
+  transition: box-shadow var(--dur-med) var(--ease-water), background var(--dur-med) var(--ease-water);
+}
+
+.constellation__star.is-lit {
+  background: radial-gradient(circle, #fff, var(--star-gold) 55%, transparent 75%);
+  box-shadow: 0 0 22px rgba(255, 233, 168, 0.9);
+}
+
+.constellation__star.is-wrong {
+  background: radial-gradient(circle, #ffdada, #ff8a5b 55%, transparent 75%);
+}
