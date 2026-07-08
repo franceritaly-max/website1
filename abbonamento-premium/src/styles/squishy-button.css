@@ -1,0 +1,40 @@
+.squishy-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--cream);
+  box-shadow: var(--shadow-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.squishy-btn--sunset {
+  background: linear-gradient(135deg, var(--sunset-orange), var(--dusk-pink));
+}
+
+.squishy-btn--blue {
+  background: linear-gradient(135deg, var(--pastel-blue), #7fa8e0);
+  color: #1b2540;
+}
+
+.squishy-btn--gold {
+  background: linear-gradient(135deg, var(--star-gold), var(--sunset-peach));
+  color: #5a3d1a;
+}
+
+.squishy-btn--ghost {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--ink-on-night);
+  box-shadow: none;
+}
+
+.squishy-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
