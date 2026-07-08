@@ -29,9 +29,8 @@ export default function CheckpointSection({ onUnlock }) {
             exit={{ opacity: 0, scale: 1.5, filter: "blur(18px)" }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="checkpoint__eyebrow">Tocca le stelle giuste</p>
             <h1 className="checkpoint__title">L'Abbonamento Premium</h1>
-            <p className="checkpoint__hint">Il cielo conosce la strada per aprire il diario</p>
+            <p className="checkpoint__hint">Tocca le stelle giuste. Il cielo conosce la strada.</p>
           </motion.div>
         )}
       </AnimatePresence>

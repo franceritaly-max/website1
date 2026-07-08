@@ -1,0 +1,39 @@
+.garden-section {
+  background: linear-gradient(180deg, #f3e4cf 0%, #eaf3e6 12%, #dcefe0 100%);
+  padding-top: 40px;
+  padding-bottom: 80px;
+  min-height: auto;
+}
+
+.garden-section__whisper {
+  font-family: var(--font-hand);
+  font-size: clamp(1.5rem, 5vw, 1.9rem);
+  color: #4a5f45;
+  text-align: center;
+  max-width: 300px;
+  margin: 0 auto 24px;
+}
+
+.garden-scene {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.garden-vine {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.garden-flower-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.garden-flower-node.is-dormant {
+  opacity: 0.45;
+}

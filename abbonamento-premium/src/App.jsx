@@ -1,9 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import CheckpointSection from "./sections/CheckpointSection";
-import WelcomeSection from "./sections/WelcomeSection";
-import BouquetSection from "./sections/BouquetSection";
-import ConnectionsSection from "./sections/ConnectionsSection";
-import ThoughtsSection from "./sections/ThoughtsSection";
+import LettersSection from "./sections/LettersSection";
+import GardenSection from "./sections/GardenSection";
 import { useSessionStorage } from "./hooks/useSessionStorage";
 import { SESSION_STORAGE_KEY } from "./config/appConfig";
 import "./styles/scroll-experience.css";
@@ -25,10 +23,8 @@ function App() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
         >
-          <WelcomeSection />
-          <BouquetSection />
-          <ConnectionsSection />
-          <ThoughtsSection />
+          <LettersSection />
+          <GardenSection />
         </motion.main>
       )}
     </AnimatePresence>

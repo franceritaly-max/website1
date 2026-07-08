@@ -21,14 +21,6 @@
   pointer-events: none;
 }
 
-.checkpoint__eyebrow {
-  color: var(--star-gold);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
 .checkpoint__title {
   color: var(--ink-on-night);
   font-size: clamp(1.7rem, 5vw, 2.4rem);

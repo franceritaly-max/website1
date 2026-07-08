@@ -2,23 +2,23 @@ import { useMemo } from "react";
 import { generateMilestones } from "../data/milestones";
 import { useLocalStorage } from "./useLocalStorage";
 
-// Espone i milestone del Giardino insieme alle risposte ("Lascia un
-// sorriso") salvate localmente, pronte a diventare righe di un DB.
+// Espone i milestone insieme alle reazioni emoji salvate localmente,
+// pronte a diventare righe di un DB.
 export function useMilestones() {
   const milestones = useMemo(() => generateMilestones(), []);
-  const [replies, setReplies] = useLocalStorage("abbonamento-premium:replies", {});
+  const [reactions, setReactions] = useLocalStorage("abbonamento-premium:reactions", {});
 
-  function saveReply(milestoneId, text) {
-    setReplies((prev) => ({
+  function setReaction(milestoneId, emoji) {
+    setReactions((prev) => ({
       ...prev,
-      [milestoneId]: { text, savedAt: new Date().toISOString() },
+      [milestoneId]: { emoji, savedAt: new Date().toISOString() },
     }));
   }
 
-  const withReplies = milestones.map((m) => ({
+  const withReactions = milestones.map((m) => ({
     ...m,
-    reply: replies[m.id]?.text ?? "",
+    reaction: reactions[m.id]?.emoji ?? null,
   }));
 
-  return { milestones: withReplies, saveReply };
+  return { milestones: withReactions, setReaction };
 }
